@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Немецкий: проверочная работа</title>
+<meta name="claude:search" content="Проверочная работа по немецкому языку: упражнения (пропуски, порядок слов, письменный перевод, соотнесение, письмо) на лексику и выражения по темам будни и свободное время, ожидание, менеджмент времени, комиксы и чтение, описания книг, оценка поведения, выражение мнения. Перевод с немецкого на русский и обратно, итоговый результат и разбор ошибок. Похоже на тренажёр словарного запаса.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#1c2a24;--mute:#5d6e66;--g:#2e6b4e;--gl:#e1f0e8;--r:#b3382c;--rl:#f8e3e0;--line:#d3ddd8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--card:#1b2620;--ink:#e6efe9;--mute:#9fb2a8;--g:#6fc29a;--gl:#1f3a2d;--r:#f08a7e;--rl:#44211d;--line:#33443b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a16;--card:#1b2620;--ink:#e6efe9;--mute:#9fb2a8;--g:#6fc29a;--gl:#1f3a2d;--r:#f08a7e;--rl:#44211d;--line:#33443b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Fira Sans",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:28px;margin:0 0 4px;font-weight:600}
+h2{font-size:19px;margin:26px 0 10px;font-weight:600;display:inline-block;border-bottom:3px solid var(--g);padding-bottom:2px}
+p{margin:0 0 10px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+label.t{display:flex;gap:10px;align-items:center;padding:7px 0;cursor:pointer}
+input[type=checkbox],input[type=radio]{accent-color:var(--g);width:18px;height:18px}
+.row{display:flex;flex-wrap:wrap;gap:6px 20px}
+button{font:inherit;cursor:pointer}
+.go,.nx{background:var(--g);color:var(--bg);border:0;border-radius:8px;padding:12px 22px;font-weight:500;margin-top:18px}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--g);border-radius:3px;transition:width .3s}
+.meta{font-size:14px;color:var(--mute);margin-bottom:6px}
+.q{font-size:22px;font-weight:500;margin:0 0 16px;line-height:1.35}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:9px}
+.opt:hover:not(:disabled){border-color:var(--g)}
+.opt.ok{background:var(--gl);border-color:var(--g)}
+.opt.bad{background:var(--rl);border-color:var(--r)}
+.big{font-size:44px;font-weight:600;color:var(--g);margin:0}
+.err{padding:10px 0;border-top:1px solid var(--line)}
+.err b{display:block}.err span{color:var(--mute)}.err em{color:var(--r);font-style:normal}
+.ph{font-size:21px;line-height:2;color:var(--ink)}
+input[type=text],input:not([type]),textarea,select{font:inherit;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:6px 10px}
+input.wide,textarea{width:100%;box-sizing:border-box}
+.zone{min-height:54px;border:1.5px dashed var(--line);border-radius:8px;padding:8px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--gl);color:var(--ink);border:1px solid var(--g);border-radius:6px;padding:6px 12px}
+.mr{margin-bottom:14px}.mr b{display:block;margin-bottom:4px}.mr select{max-width:100%}
+select.ok{border-color:var(--g);background:var(--gl)}select.bad{border-color:var(--r);background:var(--rl)}
+.fb{border-radius:8px;padding:12px 14px;margin-top:16px}.fb.ok{background:var(--gl)}.fb.bad{background:var(--rl)}
+.ov{margin-top:8px;background:none;color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:4px 10px}
+.err{padding:10px 0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+<h1>Проверочная работа</h1>
+<p>Немецкий язык: лексика и выражения. Выберите темы и типы заданий.</p>
+<h2>Темы</h2>
+<div class="card row" id="topics"></div>
+<h2>Задания</h2>
+<div class="card row" id="types">
+<label class="t"><input type="checkbox" value="gap" checked>Пропуски</label>
+<label class="t"><input type="checkbox" value="order" checked>Порядок слов</label>
+<label class="t"><input type="checkbox" value="tr" checked>Письменный перевод</label>
+<label class="t"><input type="checkbox" value="match" checked>Соотнесение</label>
+<label class="t"><input type="checkbox" value="write" checked>Письмо по теме</label>
+</div>
+<h2>Заданий в тренировке</h2>
+<div class="card row">
+<label class="t"><input type="radio" name="n" value="10" checked>10</label>
+<label class="t"><input type="radio" name="n" value="20">20</label>
+<label class="t"><input type="radio" name="n" value="999">Все</label>
+</div>
+<button class="go" id="go">Начать работу</button>
+<p id="warn" style="color:var(--r)" hidden>Выберите хотя бы одну тему и один тип заданий.</p>
+</section>
+
+<section id="quiz" hidden>
+<div class="bar"><i id="pb"></i></div>
+<div class="meta" id="meta"></div>
+<p class="q" id="q"></p>
+<div id="body"></div>
+<div class="fb" id="fb" hidden></div>
+<button class="go" id="chk">Проверить</button>
+<button class="nx" id="nx" hidden>Дальше</button>
+</section>
+
+<section id="end" hidden>
+<h1>Результат</h1>
+<p class="big" id="sc"></p>
+<p id="vd"></p>
+<div id="errs"></div>
+<button class="go" id="again">Пройти ещё раз</button>
+</section>
+</main>
+<script>
+const D={
+"Будни и свободное время":[
+["von einem Termin zum nächsten hetzen","спешить с одной встречи на другую"],
+["viele Tassen Kaffee in sich hineinkippen","выпивать много чашек кофе"],
+["den stressigen Alltag gut bewältigen","хорошо справляться со стрессом в повседневной жизни"],
+["Beruhigungsmittel einnehmen","принимать успокоительное"],
+["sich an einen einsamen Ort zurückziehen","уединяться в укромном месте"],
+["puritanisch/diszipliniert leben","жить по-пуритански/дисциплинированно"],
+["im Stau stehen","стоять в пробке"],
+["eine schwierige Aufgabe bewältigen","справляться с трудной задачей"],
+["Kurse besuchen","посещать курсы"],
+["die Wohnung aufräumen","убирать в квартире"],
+["nichts tun/faulenzen","ничего не делать/бездельничать/лениться"],
+["Zeit in sozialen Netzwerken verbringen","проводить время в социальных сетях"],
+["über ein Problem nachdenken","задумываться над проблемой"],
+["Telefongespräche führen","звонить по телефону/вести телефонные разговоры"]],
+"Ожидание":[
+["in guter Gesellschaft sein","быть в хорошей компании"],
+["einige Jahre des Lebens mit Warten verbringen","проводить несколько лет своей жизни в ожидании"],
+["Die Zeit vergeht schnell.","Время летит незаметно/быстро."],
+["Die Uhren laufen langsam.","Часы идут медленно."],
+["die vergehende Zeit verfolgen","следить, как течёт время"],
+["sich mit einer Tätigkeit ablenken","отвлекаться каким-нибудь занятием"],
+["jemanden an etwas hindern","мешать кому-то что-то делать"],
+["sich über lange Wartezeiten ärgern","злиться на длительное время ожидания"],
+["die psychische Verfassung beeinflussen","влиять на психическое состояние"]],
+"Менеджмент времени":[
+["sich Ziele setzen","ставить/определять цели"],
+["Tätigkeiten nach Prioritäten sortieren","сортировать дела по приоритетам"],
+["eine Liste erstellen","составлять список"],
+["Zeiträuber meiden","избегать «грабителей» времени"],
+["Nein sagen lernen","научиться говорить «нет»"],
+["sich auf etwas konzentrieren","концентрироваться на чём-то"],
+["auf Ruhepausen achten","обращать внимание на перерывы"],
+["Zeit verschwenden","расточать/безрассудно тратить время"],
+["jemandem die Zeit rauben","украсть чьё-то время"],
+["einen Zeitplan einhalten","следовать расписанию/жить по плану"],
+["mit Fristen und Terminen gelassener umgehen","более спокойно относиться к срокам и встречам"]],
+"Комиксы и чтение":[
+["den eigenen Horizont erweitern","расширять свой кругозор"],
+["etwas für Teufelszeug halten","принимать что-нибудь за чертовщину"],
+["nur aus Bildern und Sprechblasen bestehen","состоять только из картинок и «словесных пузырей»"],
+["ein Ladenhüter sein","быть товаром, не пользующимся спросом"],
+["den Untergang der Schriftkultur befürchten","бояться упадка письменной культуры"],
+["ein Buch kritisieren","критиковать книгу"],
+["etwas wörtlich übersetzen","переводить что-то буквально"],
+["ein Gespür für kulturelle Besonderheiten haben","уметь чувствовать культурные особенности"],
+["bei Kindern beliebt sein","быть популярным среди детей"],
+["den Wortschatz vergrößern","расширять словарный запас"],
+["die Fantasie anregen","стимулировать воображение"],
+["beim Stressabbau helfen","помогать снизить стресс"],
+["als Einschlafhilfe gute Dienste leisten","действовать как хорошее снотворное"],
+["die Konzentrationsfähigkeit verbessern","улучшать способность концентрироваться"]],
+"Описания книг":[
+["Der Roman schildert das Leben von Jean-Baptiste.","Роман описывает жизнь Жана-Батиста."],
+["In dem Roman geht es um die Auseinandersetzung mit der Vergangenheit.","В романе речь идёт о критическом анализе прошлого."],
+["Der Ich-Erzähler erlebt viele Abenteuer.","Рассказчик от первого лица переживает множество приключений."],
+["Besonders faszinierend fand ich die Beschreibung der Landschaft.","Особенно завораживающим я нашёл описание пейзажа."],
+["Der Roman ist in einer bildhaften Sprache geschrieben.","Роман написан образным языком."]],
+"Оценка поведения":[
+["etwas merkwürdig finden","считать что-то диковинным/странным"],
+["etwas sehr gut nachvollziehen können","способность понимать что-то очень хорошо"],
+["Etwas trifft auf mich (nicht) zu.","Что-то (не) относится ко мне."],
+["Ich würde das genau so machen.","Я бы сделал это точно так же."],
+["Mir geht es genauso wie dir.","Я чувствую то же, что и ты."]],
+"Выражение мнения":[
+["Meiner Meinung nach …","На мой взгляд …"],
+["Meines Erachtens …","По-моему …"],
+["Ich bin der Ansicht, dass …","Я придерживаюсь мнения, что …"],
+["Ich bin davon überzeugt, dass …","Я убеждён, что …"],
+["Ich vertrete den Standpunkt, dass …","Моя позиция заключается в том, что …"],
+["Auch aus eigener Erfahrung kann ich berichten, dass …","Из собственного опыта я также могу сообщить, что …"],
+["Ich selbst habe die Erfahrung gemacht, dass …","Я лично убедился, что …"]]};
+const $=id=>document.getElementById(id),sh=a=>[...a].sort(()=>Math.random()-.5),
+N=s=>s.toLowerCase().replace(/[.,!?…„“"«»:;]/g,"").replace(/\s+/g," ").trim(),W=s=>s.replace(/[^\p{L}]/gu,"");
+const T={gap:"Вставьте пропущенное слово",order:"Составьте выражение из слов",tr:"Переведите на немецкий",match:"Соотнесите выражения и переводы",write:"Письменное задание"};
+const PR={"Будни и свободное время":"Опишите свой будний день и то, как вы справляетесь со стрессом.","Ожидание":"Расскажите, как вы проводите время, когда приходится долго ждать.","Менеджмент времени":"Расскажите, как вы планируете своё время и чего избегаете.","Комиксы и чтение":"Выскажитесь о пользе или вреде комиксов и чтения.","Описания книг":"Расскажите о романе, который вы читали.","Оценка поведения":"Сравните своё поведение с поведением знакомого человека.","Выражение мнения":"Выскажите своё мнение о том, нужно ли больше читать."};
+$("topics").innerHTML=Object.keys(D).map(k=>`<label class="t"><input type="checkbox" value="${k}" checked>${k}</label>`).join("");
+let Q,i,score,bad,cur,done;
+const show=s=>["start","quiz","end"].forEach(x=>$(x).hidden=x!==s);
+const chk=n=>[...document.querySelectorAll(n+" input:checked")].map(x=>x.value);
+$("go").onclick=()=>{
+ const t=chk("#topics"),ty=chk("#types");
+ if(!t.length||!ty.length){$("warn").hidden=false;return}
+ $("warn").hidden=true;
+ const pool=t.flatMap(k=>D[k].map(p=>({de:p[0],ru:p[1],t:k}))),pd=pool.filter(p=>!p.de.includes("/")),
+ n=+document.querySelector("input[name=n]:checked").value,s=ty.filter(x=>x!="match"&&x!="write");
+ Q=s.length?sh(pd).slice(0,n).map((p,j)=>({type:s[j%s.length],p})):[];
+ if(ty.includes("match")){const m=sh(pool),c=Math.min(Math.ceil((s.length?Math.min(n,pd.length):10)/6),Math.floor(m.length/5));for(let j=0;j<c;j++)Q.push({type:"match",ps:m.slice(j*5,j*5+5)})}
+ Q=sh(Q);
+ if(ty.includes("write")){const t0=sh(t)[0];Q.push({type:"write",t:t0,ps:sh(pool.filter(p=>p.t===t0)).slice(0,3)})}
+ if(!Q.length){$("warn").hidden=false;return}
+ i=0;score=0;bad=[];show("quiz");ask();
+};
+function fin(ok,msg,keep){
+ if(done)return;done=1;const q=Q[i];
+ if(ok)score++;else if(q.type!="write")bad.push({q:q.show,a:q.raw||msg});
+ const f=$("fb");f.hidden=false;f.className="fb "+(ok?"ok":"bad");
+ f.innerHTML=(ok?"Верно. ":"Не совсем. ")+msg+(!ok&&keep?'<br><button class="ov" id="ov">Засчитать (опечатка)</button>':"");
+ if(!ok&&keep)$("ov").onclick=()=>{score++;bad.pop();f.className="fb ok";$("ov").remove()};
+ $("chk").hidden=true;$("nx").textContent=i==Q.length-1?"Показать результат":"Дальше";$("nx").hidden=false;$("nx").focus();
+}
+function ask(){
+ const q=Q[i],p=q.p,b=$("body");done=0;b.innerHTML="";
+ $("pb").style.width=i/Q.length*100+"%";
+ $("meta").textContent=`Задание ${i+1} из ${Q.length}`;
+ $("q").textContent=T[q.type];$("fb").hidden=true;$("nx").hidden=true;$("chk").hidden=false;$("chk").textContent="Проверить";
+ if(q.type=="gap"){
+  const w=p.de.split(" "),c=w.map((x,j)=>j).filter(j=>W(w[j]).length>3),k=c.length?sh(c)[0]:0,a=W(w[k]);
+  q.show=w.map((x,j)=>j==k?"_____":x).join(" ");q.raw=p.de;
+  b.innerHTML=`<p class="ph">${w.map((x,j)=>j==k?`<input id="in" size="${a.length+1}" autocomplete="off" autocapitalize="off">`:x).join(" ")}</p><p>Перевод: ${p.ru}</p>`;
+  cur=()=>[N($("in").value)==N(a),"Полное выражение: "+p.de,1];
+ }else if(q.type=="tr"){
+  q.show=p.ru;q.raw=p.de;
+  b.innerHTML=`<p class="ph">${p.ru}</p><input id="in" class="wide" autocomplete="off" autocapitalize="off" placeholder="По-немецки …">`;
+  cur=()=>[N($("in").value)==N(p.de),"Правильно: "+p.de,1];
+ }else if(q.type=="order"){
+  const w=p.de.split(" ");let a=[],pl=sh(w.map((x,j)=>j));q.show=p.ru;q.raw=p.de;
+  const r=()=>{b.innerHTML=`<p>${p.ru}</p><div class="zone">${a.map(j=>`<button class="chip" data-r="${j}">${w[j]}</button>`).join("")}</div><div class="zone">${pl.map(j=>`<button class="chip" data-p="${j}">${w[j]}</button>`).join("")}</div>`;
+   b.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>{if(done)return;const j=+x.dataset.p;pl=pl.filter(y=>y!=j);a.push(j);r()});
+   b.querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>{if(done)return;const j=+x.dataset.r;a=a.filter(y=>y!=j);pl.push(j);r()})};r();
+  cur=()=>[N(a.map(j=>w[j]).join(" "))==N(p.de),"Правильно: "+p.de];
+ }else if(q.type=="match"){
+  const rs=sh(q.ps.map(x=>x.ru));q.show="Соотнесение: "+q.ps.map(x=>x.de).join("; ");q.raw=q.ps.map(x=>x.de+" — "+x.ru).join("<br>");
+  b.innerHTML=q.ps.map(x=>`<div class="mr"><b>${x.de}</b><select><option value="">— выберите перевод —</option>${rs.map(r=>`<option>${r}</option>`).join("")}</select></div>`).join("");
+  cur=()=>{let ok=1;b.querySelectorAll("select").forEach((s,j)=>{const g=s.value==q.ps[j].ru;if(!g)ok=0;s.className=g?"ok":"bad"});return[ok,"<br>"+q.raw]};
+ }else{
+  q.show="Письменное задание";
+  b.innerHTML=`<p class="ph">${PR[q.t]}</p><p>Напишите 3–5 предложений по-немецки и используйте эти выражения:</p><ul>${q.ps.map(x=>`<li>${x.de}</li>`).join("")}</ul><textarea id="in" rows="6" placeholder="Schreiben Sie hier …"></textarea>`;
+  $("chk").textContent="Проверить себя";
+  cur=()=>{
+   $("chk").hidden=true;
+   b.insertAdjacentHTML("beforeend",`<p>Отметьте выражения, которые вы использовали:</p>${q.ps.map(x=>`<label class="t"><input type="checkbox">${x.de}</label>`).join("")}<button class="go" id="fn">Готово</button>`);
+   $("fn").onclick=()=>{const c=b.querySelectorAll("li~label input:checked,label.t input:checked").length;$("fn").remove();fin(c>=q.ps.length-1,`Использовано выражений: ${c} из ${q.ps.length}.`)};
+   return null};
+ }
+ const f=$("in");if(f&&q.type!="write")f.focus(),f.onkeydown=e=>{if(e.key=="Enter"&&!done)$("chk").click()};
+}
+$("chk").onclick=()=>{const r=cur();if(r)fin(r[0],r[1],r[2])};
+$("nx").onclick=()=>{
+ if(++i<Q.length)return ask();
+ show("end");
+ const sc=Q.filter(x=>x.type!="write").length,pc=Math.round(score/Q.length*100);
+ $("sc").textContent=`${score} из ${Q.length} (${pc}%)`;
+ $("vd").textContent=pc>=90?"Отлично!":pc>=70?"Хорошо, но есть что повторить.":pc>=50?"Удовлетворительно. Повторите выражения из списка ниже.":"Стоит ещё раз пройти темы и попробовать снова.";
+ $("errs").innerHTML=bad.length?"<h2>Разбор ошибок</h2>"+bad.map(e=>`<div class="err"><b>${e.q}</b>${e.a}</div>`).join(""):"";
+};
+$("again").onclick=()=>show("start");
+</script>
+</body>
+</html>
